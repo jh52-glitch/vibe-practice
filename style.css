@@ -449,6 +449,50 @@ body {
 }
 
 /* ==========================================================================
+   Comments Section (Disqus)
+   ========================================================================== */
+.comments-wrapper {
+    background: var(--bg-card);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--bg-card-border);
+    border-radius: var(--radius-lg);
+    padding: 36px 40px;
+    margin-top: 32px;
+    box-shadow: var(--shadow-card);
+    transition: border-color var(--transition-smooth);
+}
+
+.comments-wrapper:hover {
+    border-color: rgba(255, 255, 255, 0.14);
+}
+
+.comments-header {
+    margin-bottom: 24px;
+}
+
+.comments-badge {
+    margin-bottom: 12px;
+}
+
+.comments-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+}
+
+.comments-subtitle {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+#disqus_thread {
+    min-height: 200px;
+    margin-top: 20px;
+}
+
+/* ==========================================================================
    Footer
    ========================================================================== */
 .footer {
@@ -459,3 +503,4 @@ body {
     color: var(--text-muted);
     font-size: 0.82rem;
 }
+
