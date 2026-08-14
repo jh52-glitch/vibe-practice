@@ -3,12 +3,129 @@
 
 <head>
     <meta charset="UTF-8" />
-    <title>테스트</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="비즈니스 파트너십 및 제휴 제안을 위한 공식 문의 창구입니다." />
+    <title>제휴 및 비즈니스 문의 | Vibe Practice</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
-    <h1>안녕, 바이브 코딩!</h1>
-    <p>첫 번째 웹페이지입니다.</p>
+    <!-- Background Glow Effects -->
+    <div class="glow-bg glow-1"></div>
+    <div class="glow-bg glow-2"></div>
+    <div class="glow-bg glow-3"></div>
+
+    <main class="container">
+        <div class="form-wrapper">
+            <!-- Header Section -->
+            <header class="form-header">
+                <div class="badge">
+                    <span class="badge-dot"></span>
+                    <span>PARTNERSHIP INQUIRY</span>
+                </div>
+                <h1 class="title">제휴 및 비즈니스 문의</h1>
+                <p class="subtitle">
+                    새로운 가치를 함께 만들어갈 소중한 파트너를 기다립니다.<br />
+                    아래 양식을 작성해 주시면 담당자가 검토 후 빠르게 회신드리겠습니다.
+                </p>
+            </header>
+
+            <!-- Status Alerts (Success / Error) -->
+            <div id="status-message" class="status-box" style="display: none;" role="alert"></div>
+
+            <!-- Form Section -->
+            <form id="partnership-form" action="https://formspree.io/f/xjybornd" method="POST">
+                <div class="form-grid">
+                    <!-- Company Name -->
+                    <div class="form-group">
+                        <label for="company" class="form-label">회사 / 단체명 <span class="optional">(선택)</span></label>
+                        <div class="input-wrapper">
+                            <input type="text" id="company" name="company" class="form-input" placeholder="예: 바이브 코퍼레이션" />
+                        </div>
+                    </div>
+
+                    <!-- Contact Person -->
+                    <div class="form-group">
+                        <label for="name" class="form-label">담당자명 <span class="required">*</span></label>
+                        <div class="input-wrapper">
+                            <input type="text" id="name" name="name" class="form-input" placeholder="예: 홍길동 팀장" required />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-grid">
+                    <!-- Email -->
+                    <div class="form-group">
+                        <label for="email" class="form-label">이메일 주소 <span class="required">*</span></label>
+                        <div class="input-wrapper">
+                            <input type="email" id="email" name="email" class="form-input" placeholder="contact@example.com" required />
+                        </div>
+                    </div>
+
+                    <!-- Phone Number -->
+                    <div class="form-group">
+                        <label for="phone" class="form-label">연락처 <span class="optional">(선택)</span></label>
+                        <div class="input-wrapper">
+                            <input type="tel" id="phone" name="phone" class="form-input" placeholder="010-1234-5678" />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Inquiry Type -->
+                <div class="form-group">
+                    <label for="category" class="form-label">문의 유형 <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <select id="category" name="category" class="form-select" required>
+                            <option value="" disabled selected>문의 유형을 선택해 주세요</option>
+                            <option value="비즈니스 제휴">비즈니스 및 사업 제휴</option>
+                            <option value="마케팅 / 프로모션">마케팅 / 공동 프로모션</option>
+                            <option value="콘텐츠 제휴">콘텐츠 협업 및 라이선스</option>
+                            <option value="기타 제휴 문의">기타 제휴 문의</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Message -->
+                <div class="form-group">
+                    <label for="message" class="form-label">문의 내용 <span class="required">*</span></label>
+                    <div class="input-wrapper">
+                        <textarea id="message" name="message" class="form-textarea" rows="5" placeholder="제휴 제안 내용, 협업 희망 분야 및 기대 효과 등을 자유롭게 작성해 주세요." required></textarea>
+                    </div>
+                </div>
+
+                <!-- Privacy Policy Agreement -->
+                <div class="form-group agreement-group">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="privacy-agree" name="privacy_agree" required />
+                        <span class="custom-checkbox"></span>
+                        <span class="agreement-text">
+                            개인정보 수집 및 이용(문의 응대 목적)에 동의합니다. <span class="required">*</span>
+                        </span>
+                    </label>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" id="submit-btn" class="submit-button">
+                    <span class="btn-text">문의 제안서 보내기</span>
+                    <span class="btn-spinner" style="display: none;"></span>
+                    <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 Vibe Practice. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
 </body>
 
 </html>
